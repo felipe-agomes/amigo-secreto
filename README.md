@@ -57,7 +57,7 @@ Regras do sorteio:
 
 - Ninguém tira a si mesmo.
 - Todos dão e recebem exatamente um presente.
-- **Quem sorteia também não vê:** o gerador não mostra quem tirou quem, nem para você. Só o dono de cada link descobre o próprio resultado.
+- **Quem sorteia também não vê:** por padrão, o gerador não mostra quem tirou quem, nem para você. Se quiser conferir os pares, é só ligar a opção **"Mostrar quem tirou quem"** — os links, o "Copiar todos" e o `.txt` continuam trazendo apenas nome + link.
 - Nomes repetidos são recusados (use apelidos, ex.: "João (tio)").
 
 ## Avisos
