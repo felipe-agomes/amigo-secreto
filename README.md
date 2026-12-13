@@ -13,7 +13,22 @@ Sem servidor, sem banco de dados, sem dependências. Apenas dois arquivos HTML.
 
 O sorteio fica dentro do link, no trecho depois do `#` (ex.: `.../#p=eyJ2Ijox...`). Esse trecho nunca é enviado ao servidor: ele é lido apenas pelo navegador de quem abre o link.
 
-## Como publicar (GitHub Pages)
+## Estado atual
+
+O site já está publicado em **https://felipe-agomes.github.io/amigo-secreto/** (repositório: `felipe-agomes/amigo-secreto`, branch `main`, GitHub Pages na raiz).
+
+Para atualizar depois:
+
+```bash
+cd ~/Work/amigo-secreto
+git add -A
+git commit -m "ajuste"
+git push
+```
+
+O GitHub Pages publica a nova versão automaticamente em cerca de um minuto.
+
+## Como publicar do zero (referência)
 
 1. Crie um repositório público chamado `amigo-secreto` na sua conta.
 2. Suba **somente** o `index.html` (e este README):
