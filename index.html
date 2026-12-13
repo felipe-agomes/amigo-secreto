@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#071f18" />
+<title>Amigo secreto da família</title>
+<style>
+  :root {
+    --pine-900: #071f18;
+    --pine-800: #0a2b21;
+    --pine-700: #0f3d2e;
+    --cream: #f8f2e2;
+    --cream-dim: #e9dfc6;
+    --gold: #d8b25a;
+    --gold-soft: #efd79a;
+    --ink: #1d2a24;
+    --ink-soft: #4a5a51;
+    --shadow: 0 34px 70px -24px rgba(0, 0, 0, .7);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--cream);
+    background:
+      radial-gradient(1200px 800px at 50% -10%, #14503c 0%, transparent 60%),
+      radial-gradient(900px 600px at 100% 110%, #0d3a2b 0%, transparent 55%),
+      var(--pine-900);
+    display: grid;
+    place-items: center;
+    padding: clamp(16px, 4vw, 40px);
+    overflow-x: hidden;
+    min-height: 100dvh;
+  }
+
+  /* neve suave */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1.6px 1.6px at 18% 22%, rgba(255, 255, 255, .5), transparent 60%),
+      radial-gradient(1.4px 1.4px at 72% 12%, rgba(255, 255, 255, .38), transparent 60%),
+      radial-gradient(2px 2px at 42% 64%, rgba(255, 255, 255, .4), transparent 60%),
+      radial-gradient(1.2px 1.2px at 88% 54%, rgba(255, 255, 255, .5), transparent 60%),
+      radial-gradient(1.6px 1.6px at 8% 82%, rgba(255, 255, 255, .35), transparent 60%),
+      radial-gradient(1.3px 1.3px at 58% 92%, rgba(255, 255, 255, .45), transparent 60%);
+    background-size: 460px 460px;
+    opacity: .75;
+    animation: drift 24s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes drift {
+    to { background-position: 0 460px; }
+  }
+
+  .stage {
+    position: relative;
+    z-index: 1;
+    width: min(92vw, 410px);
+    perspective: 1500px;
+  }
+
+  .card {
+    position: relative;
+    width: 100%;
+    height: min(74vh, 560px);
+    min-height: 460px;
+    transform-style: preserve-3d;
+    transition: transform .9s cubic-bezier(.2, .75, .2, 1);
+  }
+
+  .card.revealed {
+    transform: rotateY(180deg);
+  }
+
+  .face {
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    padding: clamp(26px, 7vw, 40px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: var(--shadow), inset 0 0 0 1px rgba(0, 0, 0, .04);
+  }
+
+  .face::before {
+    content: "";
+    position: absolute;
+    inset: 11px;
+    border: 1px solid rgba(176, 138, 55, .5);
+    border-radius: 16px;
+    pointer-events: none;
+  }
+
+  .front {
+    background:
+      radial-gradient(120% 90% at 50% 0%, #fffdf6 0%, var(--cream) 55%, var(--cream-dim) 100%);
+    color: var(--ink);
+  }
+
+  .back {
+    transform: rotateY(180deg);
+    background:
+      radial-gradient(120% 100% at 50% 0%, var(--pine-700) 0%, var(--pine-800) 55%, var(--pine-900) 100%);
+    color: var(--cream);
+  }
+
+  .back::before {
+    border-color: rgba(216, 178, 90, .55);
+  }
+
+  .ornament {
+    width: 46px;
+    height: 46px;
+    color: var(--gold);
+    margin-bottom: 18px;
+    flex: none;
+  }
+
+  .kicker {
+    margin: 0 0 14px;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: #9a7424;
+  }
+
+  .back .kicker {
+    color: var(--gold-soft);
+  }
+
+  h1 {
+    margin: 0 0 14px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.7rem, 6.4vw, 2.25rem);
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -.01em;
+  }
+
+  .lede {
+    margin: 0;
+    max-width: 27ch;
+    font-size: .98rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .back .lede {
+    color: rgba(248, 242, 226, .72);
+  }
+
+  .reveal {
+    margin-top: clamp(24px, 6vw, 34px);
+    appearance: none;
+    border: 0;
+    cursor: pointer;
+    padding: 16px 26px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #124a37, var(--pine-700));
+    color: var(--cream);
+    font: inherit;
+    font-weight: 650;
+    font-size: .95rem;
+    letter-spacing: .01em;
+    box-shadow: 0 14px 30px -12px rgba(10, 43, 33, .85), inset 0 1px 0 rgba(255, 255, 255, .16);
+    transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+  }
+
+  .reveal:hover { filter: brightness(1.08); }
+  .reveal:active { transform: translateY(1px) scale(.99); }
+  .reveal:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  .footnote {
+    position: absolute;
+    bottom: 26px;
+    margin: 0;
+    font-size: .75rem;
+    color: #8d8170;
+  }
+
+  .name {
+    margin: 4px 0 6px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: clamp(2.4rem, 11vw, 3.4rem);
+    line-height: 1.08;
+    color: var(--gold-soft);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .rule {
+    width: 64px;
+    height: 1px;
+    margin: 18px 0 20px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .back .lede {
+    max-width: 24ch;
+  }
+
+  .error-panel {
+    position: relative;
+    z-index: 1;
+    width: min(92vw, 410px);
+    padding: clamp(26px, 7vw, 40px);
+    border-radius: 24px;
+    background:
+      radial-gradient(120% 90% at 50% 0%, #fffdf6 0%, var(--cream) 60%, var(--cream-dim) 100%);
+    color: var(--ink);
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+
+  .error-panel::before {
+    content: "";
+    position: absolute;
+    inset: 11px;
+    border: 1px solid rgba(176, 138, 55, .5);
+    border-radius: 16px;
+    pointer-events: none;
+  }
+
+  .error-panel .kicker { color: #9a7424; }
+
+  .error-panel h1 { font-size: clamp(1.5rem, 5.6vw, 1.9rem); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card { transition: none; }
+    body::before { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <main class="stage" id="stage">
+    <div class="card" id="card">
+      <section class="face front" id="front">
+        <svg class="ornament" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 4l4.2 15.8L44 24l-15.8 4.2L24 44l-4.2-15.8L4 24l15.8-4.2L24 4z" fill="currentColor" opacity=".9"/>
+          <circle cx="24" cy="24" r="3.2" fill="#f8f2e2"/>
+        </svg>
+        <p class="kicker">Amigo secreto <span aria-hidden="true">·</span> Família</p>
+        <h1 id="greeting">Olá!</h1>
+        <p class="lede">O sorteio está pronto. Toque no botão para descobrir quem você tirou.</p>
+        <button class="reveal" id="reveal" type="button">Revelar meu amigo secreto</button>
+        <p class="footnote">Não compartilhe este link 😉</p>
+      </section>
+
+      <section class="face back" id="back" aria-hidden="true">
+        <p class="kicker">Você tirou</p>
+        <p class="name" id="result">&nbsp;</p>
+        <div class="rule" aria-hidden="true"></div>
+        <p class="lede">Agora é só caprichar no presente 🎁</p>
+      </section>
+    </div>
+  </main>
+
+  <section class="error-panel" id="error" hidden>
+    <p class="kicker">Amigo secreto</p>
+    <h1>Link inválido</h1>
+    <p class="lede">Este link parece incompleto ou corrompido. Peça um novo link para quem organizou o sorteio.</p>
+  </section>
+
+<script>
+  (function () {
+    "use strict";
+
+    var stage = document.getElementById("stage");
+    var card = document.getElementById("card");
+    var front = document.getElementById("front");
+    var back = document.getElementById("back");
+    var greeting = document.getElementById("greeting");
+    var result = document.getElementById("result");
+    var reveal = document.getElementById("reveal");
+    var errorPanel = document.getElementById("error");
+
+    function b64urlToBytes(value) {
+      var s = value.replace(/-/g, "+").replace(/_/g, "/");
+      while (s.length % 4) s += "=";
+      var binary = atob(s);
+      var bytes = new Uint8Array(binary.length);
+      for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return bytes;
+    }
+
+    function readPayload() {
+      var hash = location.hash.charAt(0) === "#" ? location.hash.slice(1) : location.hash;
+      var params = new URLSearchParams(hash);
+      var encoded = params.get("p");
+      if (!encoded) throw new Error("payload ausente");
+      var json = new TextDecoder().decode(b64urlToBytes(encoded));
+      var data = JSON.parse(json);
+      if (!data || typeof data.de !== "string" || typeof data.para !== "string" || !data.de || !data.para) {
+        throw new Error("payload inválido");
+      }
+      return data;
+    }
+
+    function showError() {
+      stage.hidden = true;
+      errorPanel.hidden = false;
+      document.title = "Amigo secreto · link inválido";
+    }
+
+    var data;
+    try {
+      data = readPayload();
+    } catch (err) {
+      showError();
+      return;
+    }
+
+    greeting.textContent = "Olá, " + data.de + "!";
+    result.textContent = data.para;
+    document.title = "Amigo secreto · " + data.de;
+
+    reveal.addEventListener("click", function () {
+      card.classList.add("revealed");
+      front.setAttribute("aria-hidden", "true");
+      back.removeAttribute("aria-hidden");
+      reveal.disabled = true;
+      reveal.blur();
+    });
+  })();
+</script>
+</body>
+</html>
