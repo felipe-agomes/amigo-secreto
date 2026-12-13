@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Gerador · Amigo secreto</title>
+<style>
+  :root {
+    --pine-900: #071f18;
+    --pine-700: #0f3d2e;
+    --cream: #f8f2e2;
+    --cream-dim: #e9dfc6;
+    --gold: #d8b25a;
+    --gold-soft: #efd79a;
+    --ink: #1d2a24;
+    --ink-soft: #55655c;
+    --line: rgba(29, 42, 36, .12);
+    --danger: #a33636;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(900px 500px at 50% -20%, #14503c 0%, transparent 60%),
+      var(--pine-900);
+    padding: clamp(18px, 4vw, 48px) clamp(14px, 3vw, 24px) 64px;
+  }
+
+  .wrap {
+    width: min(100%, 720px);
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    color: var(--cream);
+    margin-bottom: clamp(20px, 4vw, 32px);
+  }
+
+  header .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(216, 178, 90, .45);
+    color: var(--gold-soft);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+
+  header h1 {
+    margin: 16px 0 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    font-size: clamp(1.65rem, 5vw, 2.3rem);
+    letter-spacing: -.01em;
+  }
+
+  header p {
+    margin: 0 auto;
+    max-width: 46ch;
+    color: rgba(248, 242, 226, .66);
+    font-size: .95rem;
+    line-height: 1.55;
+  }
+
+  .panel {
+    background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 70%, var(--cream-dim) 100%);
+    border-radius: 20px;
+    padding: clamp(20px, 4vw, 32px);
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .65);
+  }
+
+  .panel + .panel { margin-top: 22px; }
+
+  form { display: grid; gap: 18px; }
+
+  label {
+    display: grid;
+    gap: 8px;
+    font-size: .86rem;
+    font-weight: 650;
+    letter-spacing: .01em;
+  }
+
+  label .sub {
+    font-weight: 400;
+    color: var(--ink-soft);
+    font-size: .8rem;
+  }
+
+  textarea, input {
+    width: 100%;
+    font: inherit;
+    font-size: .95rem;
+    color: var(--ink);
+    background: #fffdf8;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: inset 0 1px 2px rgba(29, 42, 36, .04);
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+
+  textarea {
+    min-height: 190px;
+    resize: vertical;
+    line-height: 1.6;
+  }
+
+  textarea:focus, input:focus {
+    outline: none;
+    border-color: rgba(15, 61, 46, .55);
+    box-shadow: 0 0 0 4px rgba(15, 61, 46, .1);
+  }
+
+  .hint {
+    margin: 0;
+    font-size: .8rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(255, 253, 248, .65);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .toggle input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .switch {
+    flex: none;
+    position: relative;
+    width: 42px;
+    height: 24px;
+    margin-top: 1px;
+    border-radius: 999px;
+    background: rgba(29, 42, 36, .22);
+    transition: background .18s ease;
+  }
+
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .28);
+    transition: transform .18s ease;
+  }
+
+  .toggle input:checked + .switch {
+    background: var(--pine-700);
+  }
+
+  .toggle input:checked + .switch::after {
+    transform: translateX(18px);
+  }
+
+  .toggle input:focus-visible + .switch {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .toggle-text {
+    display: grid;
+    gap: 3px;
+  }
+
+  .toggle-title {
+    font-size: .88rem;
+    font-weight: 650;
+  }
+
+  .toggle-text .sub {
+    font-size: .78rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  button {
+    appearance: none;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 650;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    padding: 12px 20px;
+    transition: transform .12s ease, filter .15s ease, background .15s ease;
+  }
+
+  button:active { transform: translateY(1px); }
+
+  button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .primary {
+    background: linear-gradient(180deg, #124a37, var(--pine-700));
+    color: var(--cream);
+    box-shadow: 0 12px 26px -14px rgba(10, 43, 33, .9);
+    padding: 14px 28px;
+    font-size: .98rem;
+  }
+
+  .primary:hover { filter: brightness(1.08); }
+
+  .ghost {
+    background: transparent;
+    border-color: rgba(15, 61, 46, .28);
+    color: var(--pine-700);
+    padding: 9px 16px;
+    font-size: .84rem;
+  }
+
+  .ghost:hover { background: rgba(15, 61, 46, .06); }
+
+  .error {
+    margin: 0;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: rgba(163, 54, 54, .09);
+    border: 1px solid rgba(163, 54, 54, .25);
+    color: var(--danger);
+    font-size: .86rem;
+    line-height: 1.45;
+  }
+
+  [hidden] { display: none !important; }
+
+  .results-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .results-head h2 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  .results-head .actions { gap: 8px; }
+
+  .note {
+    margin: 0 0 18px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: rgba(216, 178, 90, .14);
+    border: 1px solid rgba(176, 138, 55, .3);
+    font-size: .82rem;
+    line-height: 1.5;
+    color: #6d5417;
+  }
+
+  ul.links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  ul.links li {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: #fffdf8;
+  }
+
+  .who {
+    font-size: .92rem;
+    margin-bottom: 8px;
+  }
+
+  .who strong { font-weight: 700; }
+
+  .arrow {
+    color: #9a7424;
+    margin: 0 4px;
+  }
+
+  .drawn { font-weight: 650; }
+
+  .linkrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .linkrow code {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .74rem;
+    color: var(--ink-soft);
+    background: rgba(29, 42, 36, .045);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+
+  .linkrow .ghost { flex: none; padding: 7px 14px; }
+
+  footer {
+    margin-top: 26px;
+    text-align: center;
+    font-size: .78rem;
+    line-height: 1.6;
+    color: rgba(248, 242, 226, .45);
+  }
+
+  footer a { color: rgba(248, 242, 226, .7); }
+
+  @media (max-width: 480px) {
+    .results-head { align-items: flex-start; flex-direction: column; }
+    .linkrow { align-items: stretch; flex-direction: column; }
+    .linkrow .ghost { align-self: flex-end; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">Gerador local</span>
+    <h1>Amigo secreto da família</h1>
+    <p>Cole os nomes, sorteie e envie um link para cada pessoa. O sorteio acontece só no seu navegador — nada é enviado para servidor nenhum.</p>
+  </header>
+
+  <section class="panel">
+    <form id="form" autocomplete="off">
+      <label for="names">
+        Nomes <span class="sub">(um por linha)</span>
+        <textarea id="names" spellcheck="false" placeholder="Ana&#10;Bruno&#10;Carla&#10;Diego&#10;Elisa"></textarea>
+      </label>
+
+      <label for="base">
+        URL do site publicado
+        <input id="base" type="url" inputmode="url" value="https://felipe-agomes.github.io/amigo-secreto/" placeholder="https://usuario.github.io/amigo-secreto/" />
+      </label>
+      <p class="hint">É o endereço do GitHub Pages. Ele vai na frente de cada link gerado.</p>
+
+      <label class="toggle" for="showPairs">
+        <input type="checkbox" id="showPairs" />
+        <span class="switch" aria-hidden="true"></span>
+        <span class="toggle-text">
+          <span class="toggle-title">Mostrar quem tirou quem</span>
+          <span class="sub">Desligado, nem você vê os pares — só o dono de cada link descobre. Os links gerados são os mesmos.</span>
+        </span>
+      </label>
+
+      <div class="actions">
+        <button class="primary" type="submit">Sortear</button>
+      </div>
+
+      <p class="error" id="error" role="alert" hidden></p>
+    </form>
+  </section>
+
+  <section class="panel" id="results" hidden>
+    <div class="results-head">
+      <h2>Links gerados</h2>
+      <div class="actions">
+        <button class="ghost" type="button" id="copyAll">Copiar todos</button>
+        <button class="ghost" type="button" id="download">Baixar .txt</button>
+        <button class="ghost" type="button" id="again">Sortear de novo</button>
+      </div>
+    </div>
+
+    <p class="note"><strong>Guarde esta lista.</strong> Se você sortear de novo, todos os links mudam. Envie para cada pessoa apenas o link dela — e apague o arquivo com a lista depois da brincadeira.</p>
+
+    <p class="note" id="privacyNote"><strong>Quem sorteia também não vê.</strong> De propósito, esta página não mostra quem tirou quem. Só o dono de cada link descobre o próprio resultado.</p>
+
+    <ul class="links" id="list"></ul>
+  </section>
+
+  <footer>
+    Ferramenta de uso do organizador: os sorteios ficam só no navegador de quem usa.<br />
+    Instruções e avisos no README do projeto.
+  </footer>
+</div>
+
+<script>
+  (function () {
+    "use strict";
+
+    var form = document.getElementById("form");
+    var namesInput = document.getElementById("names");
+    var baseInput = document.getElementById("base");
+    var errorBox = document.getElementById("error");
+    var results = document.getElementById("results");
+    var list = document.getElementById("list");
+    var copyAllBtn = document.getElementById("copyAll");
+    var downloadBtn = document.getElementById("download");
+    var againBtn = document.getElementById("again");
+    var showPairs = document.getElementById("showPairs");
+    var privacyNote = document.getElementById("privacyNote");
+
+    var current = null; // [{ de, para, link }]
+
+    function bytesToB64url(bytes) {
+      var binary = "";
+      for (var i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+      return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function makeLink(base, de, para) {
+      var payload = JSON.stringify({ v: 1, de: de, para: para });
+      var encoded = bytesToB64url(new TextEncoder().encode(payload));
+      return base + "#p=" + encoded;
+    }
+
+    function randInt(max) {
+      var buf = new Uint32Array(1);
+      var limit = Math.floor(4294967296 / max) * max;
+      var value;
+      do {
+        crypto.getRandomValues(buf);
+        value = buf[0];
+      } while (value >= limit);
+      return value % max;
+    }
+
+    function shuffle(items) {
+      var copy = items.slice();
+      for (var i = copy.length - 1; i > 0; i--) {
+        var j = randInt(i + 1);
+        var tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function normalizeBase(raw) {
+      var base = raw.trim();
+      if (!base) throw new Error("Informe a URL do site publicado.");
+      if (!/^https?:\/\//i.test(base)) throw new Error("A URL precisa começar com http:// ou https://.");
+      base = base.split("#")[0];
+      if (base.slice(-1) !== "/") base += "/";
+      return base;
+    }
+
+    function parseNames() {
+      var names = namesInput.value
+        .split(/\r?\n/)
+        .map(function (n) { return n.trim().replace(/\s+/g, " "); })
+        .filter(Boolean);
+
+      if (names.length < 2) throw new Error("Digite pelo menos 2 nomes.");
+
+      var seen = new Set();
+      var dupes = new Set();
+      names.forEach(function (n) {
+        var key = n.toLocaleLowerCase("pt-BR");
+        if (seen.has(key)) dupes.add(n);
+        seen.add(key);
+      });
+      if (dupes.size) {
+        throw new Error("Há nomes repetidos: " + Array.from(dupes).join(", ") + ". Use apelidos para diferenciar.");
+      }
+
+      return names;
+    }
+
+    function sortear() {
+      var names = parseNames();
+      var base = normalizeBase(baseInput.value);
+
+      // Embaralha e fecha um ciclo: cada pessoa tira a próxima da lista.
+      // Isso garante que ninguém tira a si mesmo e que todos dão e recebem exatamente 1 presente.
+      var order = shuffle(names);
+      var pairs = new Map();
+      order.forEach(function (name, i) {
+        pairs.set(name, order[(i + 1) % order.length]);
+      });
+
+      current = names.map(function (name) {
+        var para = pairs.get(name);
+        return { de: name, para: para, link: makeLink(base, name, para) };
+      });
+
+      render(true);
+    }
+
+    function updatePrivacyNote() {
+      if (showPairs.checked) {
+        privacyNote.innerHTML = "<strong>Atenção:</strong> os pares estão visíveis nesta tela. Nos links, no “Copiar todos” e no arquivo .txt continuam indo apenas o nome e o link de cada pessoa.";
+      } else {
+        privacyNote.innerHTML = "<strong>Quem sorteia também não vê.</strong> De propósito, esta página não mostra quem tirou quem. Só o dono de cada link descobre o próprio resultado.";
+      }
+    }
+
+    function render(scroll) {
+      list.textContent = "";
+      current.forEach(function (item) {
+        var li = document.createElement("li");
+
+        var who = document.createElement("div");
+        who.className = "who";
+
+        if (showPairs.checked) {
+          var strong = document.createElement("strong");
+          strong.textContent = item.de;
+          who.appendChild(strong);
+
+          var arrow = document.createElement("span");
+          arrow.className = "arrow";
+          arrow.textContent = "→";
+          who.appendChild(arrow);
+
+          who.appendChild(document.createTextNode(" tirou "));
+
+          var drawn = document.createElement("span");
+          drawn.className = "drawn";
+          drawn.textContent = item.para;
+          who.appendChild(drawn);
+        } else {
+          who.appendChild(document.createTextNode("Link de "));
+          var strongName = document.createElement("strong");
+          strongName.textContent = item.de;
+          who.appendChild(strongName);
+        }
+
+        var row = document.createElement("div");
+        row.className = "linkrow";
+        var code = document.createElement("code");
+        code.textContent = item.link;
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ghost";
+        btn.textContent = "Copiar";
+        btn.addEventListener("click", function () { copy(item.link, btn); });
+
+        row.appendChild(code);
+        row.appendChild(btn);
+        li.appendChild(who);
+        li.appendChild(row);
+        list.appendChild(li);
+      });
+
+      results.hidden = false;
+      if (scroll) results.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function fallbackCopy(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function copy(text, btn) {
+      var done = function () {
+        if (!btn) return;
+        var original = btn.textContent;
+        btn.textContent = "Copiado!";
+        setTimeout(function () { btn.textContent = original; }, 1600);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {
+          if (fallbackCopy(text)) done();
+          else alert("Não foi possível copiar. Selecione o link manualmente.");
+        });
+      } else if (fallbackCopy(text)) {
+        done();
+      } else {
+        alert("Não foi possível copiar. Selecione o link manualmente.");
+      }
+    }
+
+    function listText() {
+      return current
+        .map(function (item) { return item.de + ": " + item.link; })
+        .join("\n");
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      errorBox.hidden = true;
+      try {
+        sortear();
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.hidden = false;
+        errorBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+
+    showPairs.addEventListener("change", function () {
+      updatePrivacyNote();
+      if (current) render(false);
+    });
+
+    copyAllBtn.addEventListener("click", function () {
+      if (!current) return;
+      copy(listText(), copyAllBtn);
+    });
+
+    downloadBtn.addEventListener("click", function () {
+      if (!current) return;
+      var header = "Amigo secreto — links gerados em " + new Date().toLocaleString("pt-BR") + "\n\n";
+      var blob = new Blob([header + listText() + "\n"], { type: "text/plain;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "amigo-secreto-links.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    });
+
+    againBtn.addEventListener("click", function () {
+      results.hidden = true;
+      current = null;
+      namesInput.focus();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  })();
+</script>
+</body>
+</html>
