@@ -57,6 +57,7 @@ Regras do sorteio:
 
 - Ninguém tira a si mesmo.
 - Todos dão e recebem exatamente um presente.
+- **Quem sorteia também não vê:** o gerador não mostra quem tirou quem, nem para você. Só o dono de cada link descobre o próprio resultado.
 - Nomes repetidos são recusados (use apelidos, ex.: "João (tio)").
 
 ## Avisos
